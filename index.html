@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ff7f00">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>3M Migros Kasa Kod Rehberi · Offline</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --migros: #ff7f00;
+    --migros-dark: #ea580c;
+    --fruit-bg: #fff7ed;
+    --fruit-text: #9a3412;
+    --fruit-border: #fdba74;
+    --veg-bg: #f0fdf4;
+    --veg-text: #166534;
+    --veg-border: #86efac;
+    --star: #eab308;
+    --shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --fruit-bg: rgba(234, 88, 12, 0.16);
+      --fruit-text: #fdba74;
+      --fruit-border: rgba(251, 146, 60, 0.35);
+      --veg-bg: rgba(22, 163, 74, 0.16);
+      --veg-text: #86efac;
+      --veg-border: rgba(74, 222, 128, 0.35);
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.4;
+    padding-bottom: 92px;
+  }
+
+  /* Sabit Üst Alan */
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .top-bar {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 14px 6px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-badge {
+    background: var(--migros);
+    color: #fff;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .offline-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--veg-bg);
+    color: var(--veg-text);
+    border: 1px solid var(--veg-border);
+    white-space: nowrap;
+  }
+
+  /* Arama Kutusu */
+  .search-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 6px 14px 8px 14px;
+    position: relative;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 44px 0 40px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .search-input:focus {
+    border-color: var(--migros);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 26px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    font-size: 17px;
+  }
+
+  .clear-btn {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .clear-btn.visible {
+    display: flex;
+  }
+
+  /* Kategori Sekmeleri */
+  .tabs-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 14px 8px 14px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s;
+  }
+
+  .tab-btn.active {
+    background: var(--migros);
+    border-color: var(--migros);
+    color: #ffffff;
+  }
+
+  .tab-count {
+    font-size: 11px;
+    opacity: 0.85;
+    font-weight: 800;
+  }
+
+  /* Alt Aile Filtreleri */
+  .family-bar {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 14px 10px 14px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .family-bar::-webkit-scrollbar { display: none; }
+
+  .fam-chip {
+    flex: 0 0 auto;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .fam-chip.active {
+    background: var(--text);
+    color: var(--surface);
+    border-color: var(--text);
+  }
+
+  /* Ana İçerik ve Kart Listesi */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 14px;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
+  }
+
+  .item-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .item-info {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .badges-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+
+  .cat-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+  }
+
+  .cat-meyve {
+    background: var(--fruit-bg);
+    color: var(--fruit-text);
+    border: 1px solid var(--fruit-border);
+  }
+
+  .cat-sebze {
+    background: var(--veg-bg);
+    color: var(--veg-text);
+    border: 1px solid var(--veg-border);
+  }
+
+  .unit-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .item-name {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0;
+    word-break: break-word;
+  }
+
+  .item-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Büyük Kasa Kodu Kutusu */
+  .code-box {
+    min-width: 74px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    background: var(--surface-alt);
+    border: 2px solid var(--migros);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+
+  .code-box:active {
+    transform: scale(0.96);
+  }
+
+  .code-main {
+    display: block;
+    font-size: 20px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--migros-dark);
+    line-height: 1.1;
+  }
+
+  .code-alt {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .code-empty {
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-btn.fav-active {
+    color: var(--star);
+    border-color: var(--star);
+    background: rgba(234, 179, 8, 0.12);
+  }
+
+  /* Alt Araç Çubuğu */
+  .bottom-dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+  }
+
+  .dock-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .btn-primary {
+    flex: 1;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: var(--migros);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-secondary {
+    height: 44px;
+    padding: 0 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 18px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  }
+
+  .modal-title {
+    margin: 0 0 14px 0;
+    font-size: 17px;
+    font-weight: 900;
+  }
+
+  .form-group {
+    margin-bottom: 11px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .form-control {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .btn-danger {
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1.5px solid #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Toast Bildirimi */
+  .toast {
+    position: fixed;
+    top: 74px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    z-index: 120;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="sticky-header">
+  <div class="top-bar">
+    <div class="brand">
+      <span class="brand-badge">3M MİGROS</span>
+      <h1 class="brand-title">Kasa Kod Rehberi</h1>
+    </div>
+    <span class="offline-pill" id="offlineBadge">● İnternetsiz Hazır</span>
+  </div>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" class="search-input" placeholder="Ürün adı veya kod yaz (örn: sogan, 109, elma)..." autocomplete="off">
+    <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="Aramayı temizle">✕</button>
+  </div>
+
+  <div class="tabs-wrap" id="categoryTabs">
+    <button type="button" class="tab-btn active" data-cat="all">Tümü <span class="tab-count" id="cnt-all">0</span></button>
+    <button type="button" class="tab-btn" data-cat="fav">⭐ Sık Kullanılanlar <span class="tab-count" id="cnt-fav">0</span></button>
+    <button type="button" class="tab-btn" data-cat="Meyve">🍎 Meyveler <span class="tab-count" id="cnt-Meyve">0</span></button>
+    <button type="button" class="tab-btn" data-cat="Sebze">🥬 Sebzeler <span class="tab-count" id="cnt-Sebze">0</span></button>
+  </div>
+
+  <div class="family-bar" id="familyBar"></div>
+</header>
+
+<main class="container">
+  <div class="meta-row">
+    <span id="resultCountText">0 ürün listeleniyor</span>
+    <span>Koda dokun → Kopyala</span>
+  </div>
+  <div class="cards-grid" id="cardsGrid"></div>
+</main>
+
+<div class="bottom-dock">
+  <div class="dock-inner">
+    <button type="button" class="btn-primary" id="openAddModalBtn">+ Yeni Ürün Ekle</button>
+    <button type="button" class="btn-secondary" id="exportJsonBtn" title="Verileri JSON olarak indir">⬇ Yedekle</button>
+    <button type="button" class="btn-secondary" id="openResetModalBtn" title="Fabrika ayarlarına dön">↺ Sıfırla</button>
+  </div>
+</div>
+
+<!-- Düzenle / Yeni Ekle Modalı -->
+<div class="modal-backdrop" id="itemModal">
+  <div class="modal-card">
+    <h2 class="modal-title" id="modalTitle">Kasa Kodunu Güncelle</h2>
+    <input type="hidden" id="editItemId">
+
+    <div class="form-group">
+      <label class="form-label" for="inputName">Ürün Adı</label>
+      <input type="text" id="inputName" class="form-control" placeholder="Örn: Biber Çarliston Kg">
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label" for="inputCategory">Kategori</label>
+        <select id="inputCategory" class="form-control">
+          <option value="Sebze">Sebze</option>
+          <option value="Meyve">Meyve</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputUnit">Birim</label>
+        <select id="inputUnit" class="form-control">
+          <option value="KG">KG</option>
+          <option value="ADET">ADET</option>
+          <option value="DEMET">DEMET</option>
+          <option value="PAKET">PAKET</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="inputFamily">Ürün Ailesi</label>
+      <input type="text" id="inputFamily" class="form-control" placeholder="Örn: Biber, Domates, Elma...">
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label" for="inputCode">Ana Kasa Kodu</label>
+        <input type="text" id="inputCode" class="form-control" placeholder="Örn: 109">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inputAltCode">Alternatif Kod (Opsiyonel)</label>
+        <input type="text" id="inputAltCode" class="form-control" placeholder="Örn: 5162">
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-danger" id="deleteItemBtn" style="display:none;">Sil</button>
+      <button type="button" class="btn-secondary" id="closeModalBtn" style="flex:1;">Vazgeç</button>
+      <button type="button" class="btn-primary" id="saveItemBtn" style="flex:1.4;">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sıfırlama Onay Modalı (alert/confirm yerine) -->
+<div class="modal-backdrop" id="resetModal">
+  <div class="modal-card">
+    <h2 class="modal-title">Listeyi Varsayılana Sıfırla?</h2>
+    <p style="font-size:14px; color:var(--text-muted); margin:0 0 14px 0;">
+      Yaptığınız tüm kod güncellemeleri ve sonradan eklediğiniz ürünler silinip başlangıçtaki orijinal 3M Migros listesine dönülecektir.
+    </p>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="cancelResetBtn" style="flex:1;">Vazgeç</button>
+      <button type="button" class="btn-danger" id="confirmResetBtn" style="flex:1;">Evet, Sıfırla</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'migros_3m_kasa_kodlari_v1';
+
+  // Başlangıç Veri Seti (Kullanıcının sağladığı tüm Meyve ve Sebzeler)
+  const INITIAL_ITEMS = [
+    // ================= MEYVELER =================
+    { id: 'm1', cat: 'Meyve', fam: 'Altın Çilek', name: 'Altın Çilek 100 g', unit: 'ADET', code: '1236', alt: '', fav: false },
+    { id: 'm2', cat: 'Meyve', fam: 'Ananas', name: 'Ananas Adet', unit: 'ADET', code: '7', alt: '', fav: false },
+    { id: 'm3', cat: 'Meyve', fam: 'Armut', name: 'Armut Naşi Kg', unit: 'KG', code: '1090', alt: '', fav: false },
+    { id: 'm4', cat: 'Meyve', fam: 'Armut', name: 'Armut Santa Maria Bursa Kg', unit: 'KG', code: '4', alt: '', fav: false },
+    { id: 'm5', cat: 'Meyve', fam: 'Armut', name: 'Armut Damla Kg', unit: 'KG', code: '1621', alt: '', fav: false },
+    { id: 'm6', cat: 'Meyve', fam: 'Armut', name: 'Armut Deveci Kg', unit: 'KG', code: '577', alt: '', fav: false },
+    { id: 'm7', cat: 'Meyve', fam: 'Armut', name: 'Armut Korkuteli Kg', unit: 'KG', code: '1', alt: '', fav: false },
+    { id: 'm8', cat: 'Meyve', fam: 'Avokado', name: 'Avokado Adet', unit: 'ADET', code: '100', alt: '', fav: true },
+    { id: 'm9', cat: 'Meyve', fam: 'Ayva', name: 'Ayva (A) Kg', unit: 'KG', code: '8', alt: '', fav: false },
+    { id: 'm10', cat: 'Meyve', fam: 'Ceviz & Fıstık', name: 'Ceviz Kabuklu Kg', unit: 'KG', code: '10', alt: '', fav: false },
+    { id: 'm11', cat: 'Meyve', fam: 'Ceviz & Fıstık', name: 'Kabuklu Fıstık Kg', unit: 'KG', code: '311', alt: '', fav: false },
+    { id: 'm12', cat: 'Meyve', fam: 'Çilek & Orman Meyveleri', name: 'Çilek Kg', unit: 'KG', code: '69', alt: '', fav: false },
+    { id: 'm13', cat: 'Meyve', fam: 'Çilek & Orman Meyveleri', name: 'Aronya', unit: 'PAKET', code: '6029', alt: '', fav: false },
+    { id: 'm14', cat: 'Meyve', fam: 'Demirhindi & Hurma', name: 'Demirhindi', unit: 'PAKET', code: '8591', alt: '', fav: false },
+    { id: 'm15', cat: 'Meyve', fam: 'Demirhindi & Hurma', name: 'Hurma Yemeye Hazır', unit: 'PAKET', code: '3447', alt: '', fav: false },
+    { id: 'm16', cat: 'Meyve', fam: 'Elma', name: 'Elma Fuji Kg', unit: 'KG', code: '531', alt: '', fav: false },
+    { id: 'm17', cat: 'Meyve', fam: 'Elma', name: 'Elma Gala Kg', unit: 'KG', code: '425', alt: '5162', fav: false },
+    { id: 'm18', cat: 'Meyve', fam: 'Elma', name: 'Elma Golden A Kg', unit: 'KG', code: '29', alt: '2582', fav: true },
+    { id: 'm19', cat: 'Meyve', fam: 'Elma', name: 'Elma Granny Smith A Kg', unit: 'KG', code: '25', alt: '834', fav: false },
+    { id: 'm20', cat: 'Meyve', fam: 'Elma', name: 'Elma Starking A Kg', unit: 'KG', code: '28', alt: '2583', fav: true },
+    { id: 'm21', cat: 'Meyve', fam: 'Elma', name: 'Yaz Elması Kg', unit: 'KG', code: '3114', alt: '', fav: false },
+    { id: 'm22', cat: 'Meyve', fam: 'Elma', name: 'Elma Amasya Kg', unit: 'KG', code: '3739', alt: '', fav: false },
+    { id: 'm23', cat: 'Meyve', fam: 'Elma', name: 'Elma Pink Lady Kg', unit: 'KG', code: '5165', alt: '', fav: false },
+    { id: 'm24', cat: 'Meyve', fam: 'Erik', name: 'Erik Angelica Ekstra Kg', unit: 'KG', code: '830', alt: '', fav: false },
+    { id: 'm25', cat: 'Meyve', fam: 'Erik', name: 'Erik Freze Kg', unit: 'KG', code: '1092', alt: '', fav: false },
+    { id: 'm26', cat: 'Meyve', fam: 'Erik', name: 'Erik Mürdüm Kg', unit: 'KG', code: '1292', alt: '', fav: false },
+    { id: 'm27', cat: 'Meyve', fam: 'Greyfurt', name: 'Greyfurt Kan Kg', unit: 'KG', code: '221', alt: '84', fav: false },
+    { id: 'm28', cat: 'Meyve', fam: 'Hindistan Cevizi', name: 'Hindistan Cevizi Adet', unit: 'ADET', code: '11', alt: '', fav: false },
+    { id: 'm29', cat: 'Meyve', fam: 'Hünnap', name: 'Hünnap Kg', unit: 'KG', code: '68', alt: '', fav: false },
+    { id: 'm30', cat: 'Meyve', fam: 'İncir', name: 'Bursa Siyah İnciri (C) Kg', unit: 'KG', code: '8986', alt: '', fav: false },
+    { id: 'm31', cat: 'Meyve', fam: 'Karpuz & Kavun', name: 'Karpuz Kg', unit: 'KG', code: '38', alt: '', fav: false },
+    { id: 'm32', cat: 'Meyve', fam: 'Karpuz & Kavun', name: 'Kavun Kırkağaç Kg', unit: 'KG', code: '36', alt: '', fav: false },
+    { id: 'm33', cat: 'Meyve', fam: 'Karpuz & Kavun', name: 'Kuzu Kavunu Kg', unit: 'KG', code: '2399', alt: '', fav: false },
+    { id: 'm34', cat: 'Meyve', fam: 'Karpuz & Kavun', name: 'Kavun Kışlık Kg', unit: 'KG', code: '1118', alt: '', fav: false },
+    { id: 'm35', cat: 'Meyve', fam: 'Karpuz & Kavun', name: 'Kelek Kg', unit: 'KG', code: '1717', alt: '', fav: false },
+    { id: 'm36', cat: 'Meyve', fam: 'Kivi', name: 'Kivi Kg', unit: 'KG', code: '142', alt: '', fav: false },
+    { id: 'm37', cat: 'Meyve', fam: 'Kivi', name: 'Kivi Paket', unit: 'PAKET', code: '8267', alt: '', fav: false },
+    { id: 'm38', cat: 'Meyve', fam: 'Limon & Lime', name: 'Limon Kg', unit: 'KG', code: '81', alt: '', fav: true },
+    { id: 'm39', cat: 'Meyve', fam: 'Limon & Lime', name: 'Limon Naturel Yeşil Kg', unit: 'KG', code: '1730', alt: '', fav: false },
+    { id: 'm40', cat: 'Meyve', fam: 'Limon & Lime', name: "Lime 4'lü Paket 250 g", unit: 'PAKET', code: '305', alt: '313', fav: false },
+    { id: 'm41', cat: 'Meyve', fam: 'Mandalina', name: 'Mandalina Naturel Kg', unit: 'KG', code: '1206', alt: '', fav: true },
+    { id: 'm42', cat: 'Meyve', fam: 'Mandalina', name: 'Mandalina Satsuma Kg', unit: 'KG', code: '48', alt: '', fav: false },
+    { id: 'm43', cat: 'Meyve', fam: 'Mango', name: 'Mango Adet', unit: 'ADET', code: '302', alt: '', fav: false },
+    { id: 'm44', cat: 'Meyve', fam: 'Mango', name: 'Excelente Yemeye Hazır Mango Adet', unit: 'ADET', code: '3396', alt: '', fav: false },
+    { id: 'm45', cat: 'Meyve', fam: 'Muz', name: 'Muz İthal Kg', unit: 'KG', code: '47', alt: '', fav: true },
+    { id: 'm46', cat: 'Meyve', fam: 'Muz', name: 'Muz Yerli Kg', unit: 'KG', code: '470', alt: '', fav: true },
+    { id: 'm47', cat: 'Meyve', fam: 'Nar', name: 'Nar Kg', unit: 'KG', code: '53', alt: '', fav: false },
+    { id: 'm48', cat: 'Meyve', fam: 'Nektarin & Şeftali', name: 'Nektarin Kg', unit: 'KG', code: '85', alt: '', fav: false },
+    { id: 'm49', cat: 'Meyve', fam: 'Nektarin & Şeftali', name: 'Nektarin Ekstra Kg', unit: 'KG', code: '730', alt: '', fav: false },
+    { id: 'm50', cat: 'Meyve', fam: 'Nektarin & Şeftali', name: 'Şeftali Kg', unit: 'KG', code: '60', alt: '', fav: false },
+    { id: 'm51', cat: 'Meyve', fam: 'Portakal', name: 'Portakal Kg', unit: 'KG', code: '1196', alt: '', fav: false },
+    { id: 'm52', cat: 'Meyve', fam: 'Portakal', name: 'Portakal Finike Kg', unit: 'KG', code: '3262', alt: '', fav: false },
+    { id: 'm53', cat: 'Meyve', fam: 'Portakal', name: 'Portakal Naturel Kg', unit: 'KG', code: '1207', alt: '', fav: false },
+    { id: 'm54', cat: 'Meyve', fam: 'Portakal', name: 'Portakal Sıkma File Kg', unit: 'KG', code: '2700', alt: '', fav: false },
+    { id: 'm55', cat: 'Meyve', fam: 'Üzüm', name: 'Üzüm Çekirdeksiz Kg', unit: 'KG', code: '65', alt: '', fav: false },
+    { id: 'm56', cat: 'Meyve', fam: 'Üzüm', name: 'Üzüm Razaki Kg', unit: 'KG', code: '62', alt: '', fav: false },
+    { id: 'm57', cat: 'Meyve', fam: 'Üzüm', name: 'Üzüm Red Globe Kg', unit: 'KG', code: '384', alt: '', fav: false },
+    { id: 'm58', cat: 'Meyve', fam: 'Üzüm', name: 'Üzüm Siyah Kg', unit: 'KG', code: '61', alt: '', fav: false },
+    { id: 'm59', cat: 'Meyve', fam: 'Çağla, Kiraz, Pitahaya', name: 'Çağla Kg', unit: 'KG', code: '', alt: '', fav: false },
+    { id: 'm60', cat: 'Meyve', fam: 'Çağla, Kiraz, Pitahaya', name: 'Kiraz Kg', unit: 'KG', code: '', alt: '', fav: false },
+    { id: 'm61', cat: 'Meyve', fam: 'Çağla, Kiraz, Pitahaya', name: 'Pitahaya Adet', unit: 'ADET', code: '', alt: '', fav: false },
+
+    // ================= SEBZELER =================
+    { id: 's1', cat: 'Sebze', fam: 'Biber', name: 'Acı Şili Kırmızı Biber Kg', unit: 'KG', code: '2664', alt: '', fav: false },
+    { id: 's2', cat: 'Sebze', fam: 'Biber', name: 'Acı Şili Yeşil Biber Kg', unit: 'KG', code: '10033', alt: '', fav: false },
+    { id: 's3', cat: 'Sebze', fam: 'Biber', name: 'Biber Cin Acı Kg', unit: 'KG', code: '824', alt: '', fav: false },
+    { id: 's4', cat: 'Sebze', fam: 'Biber', name: 'Biber Çarliston Kg', unit: 'KG', code: '109', alt: '', fav: true },
+    { id: 's5', cat: 'Sebze', fam: 'Biber', name: 'Biber Dolma Amerikan Kg', unit: 'KG', code: '310', alt: '', fav: false },
+    { id: 's6', cat: 'Sebze', fam: 'Biber', name: 'Biber Dolma Kg', unit: 'KG', code: '110', alt: '', fav: false },
+    { id: 's7', cat: 'Sebze', fam: 'Biber', name: 'Biber Jalapeno Kg', unit: 'KG', code: '1706', alt: '', fav: false },
+    { id: 's8', cat: 'Sebze', fam: 'Biber', name: 'Biber Kırmızı Kg', unit: 'KG', code: '111', alt: '', fav: false },
+    { id: 's9', cat: 'Sebze', fam: 'Biber', name: 'Biber Sivri Kg', unit: 'KG', code: '112', alt: '', fav: true },
+    { id: 's10', cat: 'Sebze', fam: 'Biber', name: 'Kıl Sivri Biber Kg', unit: 'KG', code: '1295', alt: '', fav: false },
+    { id: 's11', cat: 'Sebze', fam: 'Biber', name: 'Köy Biberi Kg', unit: 'KG', code: '773', alt: '', fav: false },
+    { id: 's12', cat: 'Sebze', fam: 'Biber', name: 'Salçalık Közlemelik Biber Kırmızı Kg', unit: 'KG', code: '2571', alt: '', fav: false },
+    { id: 's13', cat: 'Sebze', fam: 'Biber', name: 'Biber Kapya Kg', unit: 'KG', code: '630', alt: '', fav: false },
+    { id: 's14', cat: 'Sebze', fam: 'Biber', name: 'Biberiye Kg', unit: 'KG', code: '1521', alt: '', fav: false },
+
+    { id: 's15', cat: 'Sebze', fam: 'Brokoli & Karnabahar', name: 'Brokoli Kg', unit: 'KG', code: '200', alt: '', fav: false },
+    { id: 's16', cat: 'Sebze', fam: 'Brokoli & Karnabahar', name: 'Karnabahar Kg', unit: 'KG', code: '122', alt: '', fav: false },
+
+    { id: 's17', cat: 'Sebze', fam: 'Domates', name: 'Domates Kg', unit: 'KG', code: '114', alt: '', fav: true },
+    { id: 's18', cat: 'Sebze', fam: 'Domates', name: 'Domates Kokteyl Kg', unit: 'KG', code: '290', alt: '', fav: false },
+    { id: 's19', cat: 'Sebze', fam: 'Domates', name: 'Domates Pembe Kg', unit: 'KG', code: '2634', alt: '', fav: false },
+    { id: 's20', cat: 'Sebze', fam: 'Domates', name: 'Domates Salkım Kg', unit: 'KG', code: '514', alt: '', fav: true },
+    { id: 's21', cat: 'Sebze', fam: 'Domates', name: 'Domates Tarla Rio Salçalık Kg', unit: 'KG', code: '682', alt: '', fav: false },
+    { id: 's22', cat: 'Sebze', fam: 'Domates', name: 'Tatlı Domates 250 g Paket Adet', unit: 'PAKET', code: '5518', alt: '', fav: false },
+    { id: 's23', cat: 'Sebze', fam: 'Domates', name: 'Yeşil Domates Kg', unit: 'KG', code: '826', alt: '', fav: false },
+    { id: 's24', cat: 'Sebze', fam: 'Domates', name: 'Domates Cherry Kg', unit: 'KG', code: '115', alt: '', fav: false },
+    { id: 's25', cat: 'Sebze', fam: 'Domates', name: 'Domates Yerli Kg', unit: 'KG', code: '2944', alt: '', fav: false },
+    { id: 's26', cat: 'Sebze', fam: 'Domates', name: 'Garliko Kurutulmuş Domates 200 g Pkt Adet', unit: 'PAKET', code: '5046', alt: '', fav: false },
+    { id: 's27', cat: 'Sebze', fam: 'Domates', name: 'Home Chef Kuru Domates Yarı Kesim 200 g Pkt Adet', unit: 'PAKET', code: '11561', alt: '', fav: false },
+
+    { id: 's28', cat: 'Sebze', fam: 'Enginar & Kuşkonmaz', name: 'Enginar Adet', unit: 'ADET', code: '180', alt: '', fav: false },
+    { id: 's29', cat: 'Sebze', fam: 'Enginar & Kuşkonmaz', name: "Enginar Taze 3'lü Kova Adet", unit: 'ADET', code: '5934', alt: '', fav: false },
+    { id: 's30', cat: 'Sebze', fam: 'Enginar & Kuşkonmaz', name: 'Yerli Kuşkonmaz 300 g Paket', unit: 'PAKET', code: '3652', alt: '', fav: false },
+
+    { id: 's31', cat: 'Sebze', fam: 'Fasulye, Bakla & Barbunya', name: 'Ayşe Kadın Fasulye Kg', unit: 'KG', code: '101', alt: '', fav: false },
+    { id: 's32', cat: 'Sebze', fam: 'Fasulye, Bakla & Barbunya', name: 'Fasulye Barbunya Kg', unit: 'KG', code: '104', alt: '', fav: false },
+    { id: 's33', cat: 'Sebze', fam: 'Fasulye, Bakla & Barbunya', name: 'Barbunya Oturak Kg', unit: 'KG', code: '10314', alt: '', fav: false },
+    { id: 's34', cat: 'Sebze', fam: 'Fasulye, Bakla & Barbunya', name: 'Fasulye Çalı Pkt Kg', unit: 'KG', code: '603', alt: '', fav: false },
+    { id: 's35', cat: 'Sebze', fam: 'Fasulye, Bakla & Barbunya', name: 'Bakla Kg', unit: 'KG', code: '105', alt: '', fav: false },
+    { id: 's36', cat: 'Sebze', fam: 'Fasulye, Bakla & Barbunya', name: 'Bamya Kg', unit: 'KG', code: '', alt: '', fav: false },
+
+    { id: 's37', cat: 'Sebze', fam: 'Havuç & Turp & Pancar', name: 'Havuç Beypazarı Paket Kg', unit: 'KG', code: '2957', alt: '', fav: true },
+    { id: 's38', cat: 'Sebze', fam: 'Havuç & Turp & Pancar', name: 'Havuç Siyah İşl. Kg', unit: 'KG', code: '523', alt: '', fav: false },
+    { id: 's39', cat: 'Sebze', fam: 'Havuç & Turp & Pancar', name: 'Baby Carrot Pkt Adt 200 g', unit: 'PAKET', code: '11610', alt: '', fav: false },
+    { id: 's40', cat: 'Sebze', fam: 'Havuç & Turp & Pancar', name: 'Erüst Renkli Havuç', unit: 'PAKET', code: '3772', alt: '', fav: false },
+    { id: 's41', cat: 'Sebze', fam: 'Havuç & Turp & Pancar', name: 'Pancar İşl. Kg', unit: 'KG', code: '509', alt: '', fav: false },
+    { id: 's42', cat: 'Sebze', fam: 'Havuç & Turp & Pancar', name: 'Turp Kırmızı Demet İşl.', unit: 'DEMET', code: '368', alt: '', fav: false },
+    { id: 's43', cat: 'Sebze', fam: 'Havuç & Turp & Pancar', name: 'Turp Kırmızı İşl. Kg', unit: 'KG', code: '367', alt: '', fav: false },
+    { id: 's44', cat: 'Sebze', fam: 'Havuç & Turp & Pancar', name: 'Turp Vezir İşl. Kg', unit: 'KG', code: '1631', alt: '', fav: false },
+    { id: 's45', cat: 'Sebze', fam: 'Havuç & Turp & Pancar', name: 'Turp Beyaz Kg', unit: 'KG', code: '853', alt: '', fav: false },
+    { id: 's46', cat: 'Sebze', fam: 'Havuç & Turp & Pancar', name: 'Turp Çin Kg', unit: 'KG', code: '370', alt: '', fav: false },
+    { id: 's47', cat: 'Sebze', fam: 'Havuç & Turp & Pancar', name: 'Turp Siyah Kg', unit: 'KG', code: '369', alt: '', fav: false },
+    { id: 's48', cat: 'Sebze', fam: 'Havuç & Turp & Pancar', name: 'Alabaş İşl. Kg', unit: 'KG', code: '1537', alt: '', fav: false },
+
+    { id: 's49', cat: 'Sebze', fam: 'Hıyar & Acur', name: 'Hıyar Kg', unit: 'KG', code: '119', alt: '', fav: true },
+    { id: 's50', cat: 'Sebze', fam: 'Hıyar & Acur', name: 'Hıyar Badem Pkt Kg', unit: 'KG', code: '1033', alt: '', fav: false },
+    { id: 's51', cat: 'Sebze', fam: 'Hıyar & Acur', name: 'Kornişon Hıyar Kg', unit: 'KG', code: '822', alt: '', fav: false },
+    { id: 's52', cat: 'Sebze', fam: 'Hıyar & Acur', name: 'Acur Dökme Kg', unit: 'KG', code: '1070', alt: '', fav: false },
+    { id: 's53', cat: 'Sebze', fam: 'Hıyar & Acur', name: 'Hıyar Dikenli Kg', unit: 'KG', code: '2009', alt: '', fav: false },
+    { id: 's54', cat: 'Sebze', fam: 'Hıyar & Acur', name: 'Hıyar Erüst Mini', unit: 'PAKET', code: '265002', alt: '', fav: false },
+    { id: 's55', cat: 'Sebze', fam: 'Hıyar & Acur', name: 'Hıyar Çıtır', unit: 'PAKET', code: '4776', alt: '', fav: false },
+    { id: 's56', cat: 'Sebze', fam: 'Hıyar & Acur', name: 'Hıyar Langa Kg', unit: 'KG', code: '748', alt: '', fav: false },
+
+    { id: 's57', cat: 'Sebze', fam: 'Kabak', name: 'Kabak Sakız Kg', unit: 'KG', code: '126', alt: '', fav: true },
+    { id: 's58', cat: 'Sebze', fam: 'Kabak', name: 'Kabak Helvacı Muscat Kg', unit: 'KG', code: '383', alt: '', fav: false },
+    { id: 's59', cat: 'Sebze', fam: 'Kabak', name: 'Kabak Helvacı Kg', unit: 'KG', code: '621', alt: '', fav: false },
+    { id: 's60', cat: 'Sebze', fam: 'Kabak', name: 'Kabak Midi Ad.', unit: 'ADET', code: '5546', alt: '', fav: false },
+    { id: 's61', cat: 'Sebze', fam: 'Kabak', name: 'Kabak Mini Ad.', unit: 'ADET', code: '6794', alt: '350', fav: false },
+    { id: 's62', cat: 'Sebze', fam: 'Kabak', name: 'Kabak Spagetti Kg', unit: 'KG', code: '6793', alt: '', fav: false },
+    { id: 's63', cat: 'Sebze', fam: 'Kabak', name: 'Kabak Tatlı Butternut Kg', unit: 'KG', code: '5440', alt: '', fav: false },
+    { id: 's64', cat: 'Sebze', fam: 'Kabak', name: 'Kabak Kg', unit: 'KG', code: '1039', alt: '', fav: false },
+    { id: 's65', cat: 'Sebze', fam: 'Kabak', name: 'Kabak Dolmalık Kg', unit: 'KG', code: '755', alt: '', fav: false },
+
+    { id: 's66', cat: 'Sebze', fam: 'Kereviz & Pırasa', name: 'Kereviz Kg', unit: 'KG', code: '124', alt: '', fav: false },
+    { id: 's67', cat: 'Sebze', fam: 'Kereviz & Pırasa', name: 'Pırasa Kg', unit: 'KG', code: '1355', alt: '', fav: false },
+    { id: 's68', cat: 'Sebze', fam: 'Kereviz & Pırasa', name: 'Pırasa Paket', unit: 'PAKET', code: '3465', alt: '', fav: false },
+
+    { id: 's69', cat: 'Sebze', fam: 'Lahana', name: 'Lahana Beyaz Kg', unit: 'KG', code: '127', alt: '', fav: false },
+    { id: 's70', cat: 'Sebze', fam: 'Lahana', name: 'Lahana Kırmızı Kg', unit: 'KG', code: '129', alt: '', fav: false },
+    { id: 's71', cat: 'Sebze', fam: 'Lahana', name: 'Karalahana Adet İşl.', unit: 'ADET', code: '3786', alt: '', fav: false },
+    { id: 's72', cat: 'Sebze', fam: 'Lahana', name: 'Brüksel Lahanası Kg', unit: 'KG', code: '794', alt: '', fav: false },
+    { id: 's73', cat: 'Sebze', fam: 'Lahana', name: 'Lahana Şeker Kg', unit: 'KG', code: '8271', alt: '', fav: false },
+
+    { id: 's74', cat: 'Sebze', fam: 'Mantar', name: 'Kültür Mantarı 400 g Paket', unit: 'PAKET', code: '766', alt: '', fav: false },
+    { id: 's75', cat: 'Sebze', fam: 'Mantar', name: 'Kültür Mantarı Kg', unit: 'KG', code: '747', alt: '', fav: false },
+
+    { id: 's76', cat: 'Sebze', fam: 'Marul & Salata', name: 'Marul İşl. Ad.', unit: 'ADET', code: '379', alt: '', fav: false },
+    { id: 's77', cat: 'Sebze', fam: 'Marul & Salata', name: 'Gevrek Marul Adet', unit: 'ADET', code: '11365', alt: '', fav: false },
+    { id: 's78', cat: 'Sebze', fam: 'Marul & Salata', name: 'Salata Atom Adet İşl.', unit: 'ADET', code: '1284', alt: '', fav: false },
+    { id: 's79', cat: 'Sebze', fam: 'Marul & Salata', name: 'Salata Kıvırcık İşl. Ad.', unit: 'ADET', code: '1061', alt: '', fav: true },
+    { id: 's80', cat: 'Sebze', fam: 'Marul & Salata', name: 'Lolorosso Adet İşl.', unit: 'ADET', code: '1294', alt: '', fav: false },
+    { id: 's81', cat: 'Sebze', fam: 'Marul & Salata', name: 'Migros Yemeye Hazır Karışık Kap Salata 200 g', unit: 'PAKET', code: '10868', alt: '', fav: false },
+    { id: 's82', cat: 'Sebze', fam: 'Marul & Salata', name: 'Migros Yemeye Hazır Roka Kap Salata 200 g', unit: 'PAKET', code: '10867', alt: '', fav: false },
+
+    { id: 's83', cat: 'Sebze', fam: 'Mısır', name: 'Mısır Taze Adt', unit: 'ADET', code: '202', alt: '', fav: false },
+
+    { id: 's84', cat: 'Sebze', fam: 'Patates', name: 'Patates Seçilmiş Kg', unit: 'KG', code: '3271', alt: '', fav: true },
+    { id: 's85', cat: 'Sebze', fam: 'Patates', name: 'Patates Tatlı İthal Kg', unit: 'KG', code: '1113', alt: '', fav: false },
+    { id: 's86', cat: 'Sebze', fam: 'Patates', name: 'Patates Kırmızı Kızartmalık Kg', unit: 'KG', code: '4374', alt: '', fav: false },
+    { id: 's87', cat: 'Sebze', fam: 'Patates', name: 'Patates Normal Kızartmalık Kg', unit: 'KG', code: '3366', alt: '', fav: false },
+    { id: 's88', cat: 'Sebze', fam: 'Patates', name: 'Patates Spesiyal File Kg', unit: 'KG', code: '8989', alt: '', fav: false },
+
+    { id: 's89', cat: 'Sebze', fam: 'Patlıcan', name: 'Patlıcan Bostan Kg', unit: 'KG', code: '138', alt: '', fav: false },
+    { id: 's90', cat: 'Sebze', fam: 'Patlıcan', name: 'Patlıcan Kemer Kg', unit: 'KG', code: '137', alt: '', fav: true },
+
+    { id: 's91', cat: 'Sebze', fam: 'Soğan & Sarımsak', name: 'Soğan Arpacık Kg', unit: 'KG', code: '162', alt: '684', fav: false },
+    { id: 's92', cat: 'Sebze', fam: 'Soğan & Sarımsak', name: 'Soğan Gümüş Kg', unit: 'KG', code: '4417', alt: '', fav: false },
+    { id: 's93', cat: 'Sebze', fam: 'Soğan & Sarımsak', name: 'Soğan Kırmızı Kg', unit: 'KG', code: '195', alt: '', fav: false },
+    { id: 's94', cat: 'Sebze', fam: 'Soğan & Sarımsak', name: 'Soğan Kuru Yeni Mahsul Kg', unit: 'KG', code: '658', alt: '196', fav: true },
+    { id: 's95', cat: 'Sebze', fam: 'Soğan & Sarımsak', name: 'Soğan Taze Demet İşl.', unit: 'DEMET', code: '1452', alt: '', fav: false },
+    { id: 's96', cat: 'Sebze', fam: 'Soğan & Sarımsak', name: 'Erdek Kapıdağ Mor Soğanı (C) Kg', unit: 'KG', code: '4416', alt: '', fav: false },
+    { id: 's97', cat: 'Sebze', fam: 'Soğan & Sarımsak', name: 'MLife Organik Soğan Kuru Kg', unit: 'KG', code: '861', alt: '', fav: false },
+    { id: 's98', cat: 'Sebze', fam: 'Soğan & Sarımsak', name: 'Soğan Spesiyal File Kg', unit: 'KG', code: '8988', alt: '', fav: false },
+    { id: 's99', cat: 'Sebze', fam: 'Soğan & Sarımsak', name: 'Sarımsak File Kg', unit: 'KG', code: '2188', alt: '', fav: false },
+
+    { id: 's100', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Dereotu İşl. Ad.', unit: 'ADET', code: '535', alt: '', fav: true },
+    { id: 's101', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Fesleğen İşl. Dmt.', unit: 'DEMET', code: '525', alt: '', fav: false },
+    { id: 's102', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Ispanak İşl. Kg', unit: 'KG', code: '358', alt: '', fav: false },
+    { id: 's103', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Kuzu Kulağı Demet İşl.', unit: 'DEMET', code: '766', alt: '', fav: false },
+    { id: 's104', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Maydanoz İşl. Ad.', unit: 'ADET', code: '534', alt: '', fav: true },
+    { id: 's105', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Nane İşl. Ad.', unit: 'ADET', code: '373', alt: '', fav: false },
+    { id: 's106', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Pazı Demet İşl.', unit: 'DEMET', code: '7838', alt: '', fav: false },
+    { id: 's107', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Reyhan Demet İşl.', unit: 'DEMET', code: '694', alt: '', fav: false },
+    { id: 's108', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Roka Demet İşl.', unit: 'DEMET', code: '372', alt: '', fav: true },
+    { id: 's109', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Semizotu Adet İşl.', unit: 'ADET', code: '5221', alt: '2441', fav: false },
+    { id: 's110', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Tere İşl. Ad.', unit: 'ADET', code: '371', alt: '', fav: false },
+    { id: 's111', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Kişniş Otu', unit: 'DEMET', code: '2166', alt: '', fav: false },
+    { id: 's112', cat: 'Sebze', fam: 'Yeşillik & Taze Otlar', name: 'Rozmarin', unit: 'PAKET', code: '3041', alt: '', fav: false },
+
+    { id: 's113', cat: 'Sebze', fam: 'Zencefil, Zeytin & Özel', name: 'Zencefil Kg', unit: 'KG', code: '163', alt: '', fav: false },
+    { id: 's114', cat: 'Sebze', fam: 'Zencefil, Zeytin & Özel', name: 'Excelente Zencefil 250 g Paket', unit: 'PAKET', code: '4949', alt: '', fav: false },
+    { id: 's115', cat: 'Sebze', fam: 'Zencefil, Zeytin & Özel', name: 'Excelente Zerdeçal Paket 100 g', unit: 'PAKET', code: '3379', alt: '', fav: false },
+    { id: 's116', cat: 'Sebze', fam: 'Zencefil, Zeytin & Özel', name: 'Aressa Sarımsak Püresi 100 gr Pkt Adt', unit: 'PAKET', code: '10652', alt: '', fav: false },
+    { id: 's117', cat: 'Sebze', fam: 'Zencefil, Zeytin & Özel', name: 'Aressa Zencefil Püresi 80 gr Pkt Adt', unit: 'PAKET', code: '10653', alt: '', fav: false },
+    { id: 's118', cat: 'Sebze', fam: 'Zencefil, Zeytin & Özel', name: 'Yaş Zeytin Kalamata Kg', unit: 'KG', code: '6511', alt: '', fav: false },
+    { id: 's119', cat: 'Sebze', fam: 'Zencefil, Zeytin & Özel', name: 'Yaş Zeytin Kg', unit: 'KG', code: '1992', alt: '', fav: false },
+    { id: 's120', cat: 'Sebze', fam: 'Zencefil, Zeytin & Özel', name: 'Dünyahayat Karışık Sebze 25 li 80 g', unit: 'PAKET', code: '5044', alt: '', fav: false },
+    { id: 's121', cat: 'Sebze', fam: 'Zencefil, Zeytin & Özel', name: 'Dünyahayat Kurutulmuş Acı Biber 25 li 35 g', unit: 'PAKET', code: '5043', alt: '', fav: false }
+  ];
+
+  // State
+  let items = loadItems();
+  let activeCategory = 'all';
+  let activeFamily = 'all';
+  let searchQuery = '';
+
+  // LocalStorage Okuma/Yazma
+  function loadItems() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {
+      console.error('Veri yüklenemedi:', e);
+    }
+    return JSON.parse(JSON.stringify(INITIAL_ITEMS));
+  }
+
+  function saveItems() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch (e) {
+      showToast('Kayıt sırasında hafıza hatası oluştu');
+    }
+  }
+
+  // Türkçe Karakter Duyarsız Normalizasyon
+  function normalizeTR(str) {
+    if (!str) return '';
+    return String(str)
+      .toLocaleLowerCase('tr-TR')
+      .replace(/ı/g, 'i')
+      .replace(/İ/g, 'i')
+      .replace(/ş/g, 's')
+      .replace(/ğ/g, 'g')
+      .replace(/ü/g, 'u')
+      .replace(/ö/g, 'o')
+      .replace(/ç/g, 'c')
+      .trim();
+  }
+
+  // Toast Bildirimi
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toastBox');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  // Panoya Kopyalama (execCommand fallback ile)
+  function copyCode(code, name) {
+    if (!code) {
+      showToast('Bu ürün için henüz kod girilmemiş');
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = code;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(`${name} kodu kopyalandı: ${code}`);
+    } catch (err) {
+      showToast(`Kod: ${code}`);
+    }
+    document.body.removeChild(ta);
+  }
+
+  // Sayaçları ve Alt Aile Çiplerini Güncelle
+  function updateCountsAndFamilies() {
+    document.getElementById('cnt-all').textContent = items.length;
+    document.getElementById('cnt-fav').textContent = items.filter(i => i.fav).length;
+    document.getElementById('cnt-Meyve').textContent = items.filter(i => i.cat === 'Meyve').length;
+    document.getElementById('cnt-Sebze').textContent = items.filter(i => i.cat === 'Sebze').length;
+
+    const familyBar = document.getElementById('familyBar');
+    let pool = items;
+    if (activeCategory === 'Meyve') pool = items.filter(i => i.cat === 'Meyve');
+    else if (activeCategory === 'Sebze') pool = items.filter(i => i.cat === 'Sebze');
+    else if (activeCategory === 'fav') pool = items.filter(i => i.fav);
+
+    const families = Array.from(new Set(pool.map(i => i.fam))).sort((a, b) => a.localeCompare(b, 'tr'));
+
+    if (activeFamily !== 'all' && !families.includes(activeFamily)) {
+      activeFamily = 'all';
+    }
+
+    let html = `<button type="button" class="fam-chip ${activeFamily === 'all' ? 'active' : ''}" data-fam="all">Tüm Gruplar</button>`;
+    families.forEach(fam => {
+      const activeCls = activeFamily === fam ? 'active' : '';
+      html += `<button type="button" class="fam-chip ${activeCls}" data-fam="${escapeHtml(fam)}">${escapeHtml(fam)}</button>`;
+    });
+    familyBar.innerHTML = html;
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Listeyi Filtrele ve Ekrana Bas
+  function render() {
+    updateCountsAndFamilies();
+
+    const q = normalizeTR(searchQuery);
+    const filtered = items.filter(item => {
+      if (activeCategory === 'fav' && !item.fav) return false;
+      if ((activeCategory === 'Meyve' || activeCategory === 'Sebze') && item.cat !== activeCategory) return false;
+      if (activeFamily !== 'all' && item.fam !== activeFamily) return false;
+
+      if (q) {
+        const hay = normalizeTR(`${item.name} ${item.fam} ${item.code} ${item.alt} ${item.unit}`);
+        return hay.includes(q);
+      }
+      return true;
+    });
+
+    // Alfabetik sıralama (Türkçe)
+    filtered.sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+
+    document.getElementById('resultCountText').textContent = `${filtered.length} ürün gösteriliyor`;
+
+    const grid = document.getElementById('cardsGrid');
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <div style="font-size:32px; margin-bottom:8px;">🔎</div>
+          <strong>Eşleşen ürün bulunamadı</strong>
+          <p style="font-size:13px; margin-top:4px;">Farklı bir kelime deneyebilir veya alttaki <b>+ Yeni Ürün Ekle</b> butonundan ekleyebilirsiniz.</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(item => {
+      const catCls = item.cat === 'Meyve' ? 'cat-meyve' : 'cat-sebze';
+      const hasCode = item.code && item.code.trim() !== '';
+      const codeMainHtml = hasCode
+        ? `<span class="code-main">${escapeHtml(item.code)}</span>`
+        : `<span class="code-main code-empty">—</span>`;
+      const codeAltHtml = item.alt && item.alt.trim() !== ''
+        ? `<span class="code-alt">Alt: ${escapeHtml(item.alt)}</span>`
+        : '';
+
+      return `
+        <article class="item-card" data-id="${escapeHtml(item.id)}">
+          <div class="item-info">
+            <div class="badges-line">
+              <span class="cat-badge ${catCls}">${escapeHtml(item.fam)}</span>
+              <span class="unit-badge">${escapeHtml(item.unit)}</span>
+            </div>
+            <h2 class="item-name">${escapeHtml(item.name)}</h2>
+          </div>
+          <div class="item-actions">
+            <div class="code-box" data-action="copy" title="Kodu kopyala">
+              ${codeMainHtml}
+              ${codeAltHtml}
+            </div>
+            <button type="button" class="icon-btn ${item.fav ? 'fav-active' : ''}" data-action="fav" title="Sık kullanılanlara ekle/çıkar">
+              ${item.fav ? '★' : '☆'}
+            </button>
+            <button type="button" class="icon-btn" data-action="edit" title="Kodu düzenle">
+              ✎
+            </button>
+          </div>
+        </article>`;
+    }).join('');
+  }
+
+  // Event Listeners
+  const searchInput = document.getElementById('searchInput');
+  const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    clearSearchBtn.classList.toggle('visible', searchQuery.length > 0);
+    render();
+  });
+
+  clearSearchBtn.addEventListener('click', () => {
+    searchQuery = '';
+    searchInput.value = '';
+    clearSearchBtn.classList.remove('visible');
+    searchInput.focus();
+    render();
+  });
+
+  document.getElementById('categoryTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCategory = btn.dataset.cat;
+    activeFamily = 'all';
+    render();
+  });
+
+  document.getElementById('familyBar').addEventListener('click', (e) => {
+    const chip = e.target.closest('.fam-chip');
+    if (!chip) return;
+    activeFamily = chip.dataset.fam;
+    render();
+  });
+
+  // Kart İçi Etkileşimler
+  document.getElementById('cardsGrid').addEventListener('click', (e) => {
+    const card = e.target.closest('.item-card');
+    if (!card) return;
+    const id = card.dataset.id;
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+
+    const actionEl = e.target.closest('[data-action]');
+    const action = actionEl ? actionEl.dataset.action : 'copy';
+
+    if (action === 'copy') {
+      copyCode(item.code, item.name);
+    } else if (action === 'fav') {
+      item.fav = !item.fav;
+      saveItems();
+      render();
+      showToast(item.fav ? '⭐ Sık kullanılanlara eklendi' : 'Sık kullanılanlardan çıkarıldı');
+    } else if (action === 'edit') {
+      openEditModal(item);
+    }
+  });
+
+  // Modal İşlemleri
+  const itemModal = document.getElementById('itemModal');
+  const editItemId = document.getElementById('editItemId');
+  const inputName = document.getElementById('inputName');
+  const inputCategory = document.getElementById('inputCategory');
+  const inputUnit = document.getElementById('inputUnit');
+  const inputFamily = document.getElementById('inputFamily');
+  const inputCode = document.getElementById('inputCode');
+  const inputAltCode = document.getElementById('inputAltCode');
+  const deleteItemBtn = document.getElementById('deleteItemBtn');
+
+  function openEditModal(item) {
+    document.getElementById('modalTitle').textContent = 'Kasa Kodunu Güncelle';
+    editItemId.value = item.id;
+    inputName.value = item.name;
+    inputCategory.value = item.cat;
+    inputUnit.value = item.unit;
+    inputFamily.value = item.fam;
+    inputCode.value = item.code;
+    inputAltCode.value = item.alt || '';
+    deleteItemBtn.style.display = 'inline-block';
+    itemModal.classList.add('open');
+  }
+
+  document.getElementById('openAddModalBtn').addEventListener('click', () => {
+    document.getElementById('modalTitle').textContent = '+ Yeni Ürün Ekle';
+    editItemId.value = '';
+    inputName.value = '';
+    inputCategory.value = activeCategory === 'Meyve' ? 'Meyve' : 'Sebze';
+    inputUnit.value = 'KG';
+    inputFamily.value = activeFamily !== 'all' ? activeFamily : '';
+    inputCode.value = '';
+    inputAltCode.value = '';
+    deleteItemBtn.style.display = 'none';
+    itemModal.classList.add('open');
+    setTimeout(() => inputName.focus(), 50);
+  });
+
+  document.getElementById('closeModalBtn').addEventListener('click', () => {
+    itemModal.classList.remove('open');
+  });
+
+  document.getElementById('saveItemBtn').addEventListener('click', () => {
+    const name = inputName.value.trim();
+    if (!name) {
+      showToast('Lütfen ürün adını girin');
+      inputName.focus();
+      return;
+    }
+    const cat = inputCategory.value;
+    const unit = inputUnit.value;
+    const fam = inputFamily.value.trim() || (cat === 'Meyve' ? 'Diğer Meyveler' : 'Diğer Sebzeler');
+    const code = inputCode.value.trim();
+    const alt = inputAltCode.value.trim();
+    const existingId = editItemId.value;
+
+    if (existingId) {
+      const idx = items.findIndex(i => i.id === existingId);
+      if (idx !== -1) {
+        items[idx] = { ...items[idx], name, cat, unit, fam, code, alt };
+        showToast('✓ Ürün kodu güncellendi');
+      }
+    } else {
+      items.unshift({
+        id: 'custom_' + Date.now(),
+        cat,
+        fam,
+        name,
+        unit,
+        code,
+        alt,
+        fav: false
+      });
+      showToast('✓ Yeni ürün listeye eklendi');
+    }
+
+    saveItems();
+    itemModal.classList.remove('open');
+    render();
+  });
+
+  deleteItemBtn.addEventListener('click', () => {
+    const id = editItemId.value;
+    if (!id) return;
+    items = items.filter(i => i.id !== id);
+    saveItems();
+    itemModal.classList.remove('open');
+    render();
+    showToast('Ürün listeden silindi');
+  });
+
+  // Sıfırlama Modalı
+  const resetModal = document.getElementById('resetModal');
+  document.getElementById('openResetModalBtn').addEventListener('click', () => {
+    resetModal.classList.add('open');
+  });
+  document.getElementById('cancelResetBtn').addEventListener('click', () => {
+    resetModal.classList.remove('open');
+  });
+  document.getElementById('confirmResetBtn').addEventListener('click', () => {
+    items = JSON.parse(JSON.stringify(INITIAL_ITEMS));
+    saveItems();
+    resetModal.classList.remove('open');
+    render();
+    showToast('↺ Liste orijinal haline sıfırlandı');
+  });
+
+  // JSON Yedekleme
+  document.getElementById('exportJsonBtn').addEventListener('click', () => {
+    try {
+      const dataStr = JSON.stringify(items, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'migros_3m_kasa_kodlari_yedek.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('⬇ Yedek dosyası indirildi');
+    } catch (err) {
+      showToast('Yedek oluşturulurken hata oluştu');
+    }
+  });
+
+  // Çevrimiçi / Çevrimdışı Durum Göstergesi
+  function updateNetworkBadge() {
+    const badge = document.getElementById('offlineBadge');
+    if (navigator.onLine) {
+      badge.textContent = '● Çevrimdışı Hazır';
+    } else {
+      badge.textContent = '● İnternetsiz Mod Aktif';
+    }
+  }
+  window.addEventListener('online', updateNetworkBadge);
+  window.addEventListener('offline', updateNetworkBadge);
+  updateNetworkBadge();
+
+  // Başlangıç Render
+  render();
+})();
+</script>
+</body>
+</html>
